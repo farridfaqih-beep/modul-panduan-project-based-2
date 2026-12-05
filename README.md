@@ -32,7 +32,7 @@ Pada Project Based 2 (PBL 2), BookingAPI dikembangkan menjadi API berstandar ind
 3. Menerapkan **Keamanan API from Scratch** menggunakan `x-api-key`, hash password `crypto.scryptSync` + `salt` (`buat-user.js`), token HMAC-SHA256 ber-expiry, otorisasi berbasis role (`admin` dan `staff`), serta lockout 60 detik (`429`) setelah 3 kali gagal login.
 4. Mengintegrasikan **tepat dua public API** dari sisi server: **Refnusa API** (hari libur nasional) dan **Data Prakiraan Cuaca Terbuka BMKG** (kode wilayah `72.71.08.1002` — Tondo, Mantikulore, Kota Palu, Sulawesi Tengah, timezone `Asia/Makassar`), lengkap dengan cache in-memory, timeout, validasi JSON, `Promise.allSettled`, status `out_of_range`, dan fallback terstruktur.
 5. Menyediakan endpoint **GraphQL** (`POST /graphql`) pada server HTTP yang sama dengan query ber-argumen, related field `Booking.package`, serta mutation yang dilindungi token dan role (`errors` + `extensions`).
-6. Dilengkapi **Client Console** (`client-bookings.js`), dokumentasi **OpenAPI 3.0.3** (`postman/specs/openapi.yaml` + `GET /openapi.yaml`), dan **Postman Collection v2.1** yang dapat dijalankan berulang kali lewat Collection Runner.
+6. Dilengkapi **Client Console** (`client-bookings.js`), dokumentasi **OpenAPI 3.0.3** (`openapi.yaml` di root proyek + `GET /openapi.yaml`), dan **Postman Collection v3 Local View (YAML)** yang dapat dijalankan berulang kali lewat Collection Runner pada Postman v12 Local Mode.
 
 > **Catatan Penting:** Dokumen ini dirancang sebagai **modul pengerjaan ulang dari folder Project Based 1 asli yang masih bersih**. Jangan menyalin langsung hasil *reference implementation* sebagai pengganti pengerjaan. Setiap anggota wajib mengerjakan bagiannya pada branch masing-masing dengan identitas Git (`user.name` dan `user.email`) sendiri.
 
@@ -49,7 +49,7 @@ Pada Project Based 2 (PBL 2), BookingAPI dikembangkan menjadi API berstandar ind
 | 5 | Versioning | `/v1` (format lama snake_case + header `Sunset` pada semua response v1) berjalan berdampingan dengan `/v2` (camelCase breaking change). |
 | 6 | Git & GitHub | 1 repository bersama, dikerjakan berurutan per branch, tiap anggota punya commit atas namanya sendiri, `.env` & `data/users.json` di-ignore, tag rilis `v2.2.0`. |
 | 7 | Dokumentasi OpenAPI | `postman/specs/openapi.yaml` (OpenAPI 3.0.3), seluruh `/v2`, `/login`, `/me`, dan `/v1` (`deprecated: true`, `Sunset`), `ApiKeyAuth` + `BearerAuth`, disajikan via `GET /openapi.yaml` (`text/yaml`). |
-| 8 | Pengujian Postman | Collection v2.1 + Environment lokal, 23 skenario uji (positif & negatif), token tersimpan otomatis, dapat diulang di Collection Runner. |
+| 8 | Pengujian Postman | Postman Collection v3 Local View (YAML) + Environment YAML lokal, skenario uji positif & negatif, token tersimpan otomatis, dapat diulang di Collection Runner. |
 | 9 | Client Console | `client-bookings.js` diperbarui: kirim `x-api-key`, menu login, token di memori, dukung `/v2` & `/v1`, menu Package, Refnusa, BMKG, GraphQL, pesan 401/403 jelas. |
 
 ---
@@ -61,7 +61,7 @@ Pada Project Based 2 (PBL 2), BookingAPI dikembangkan menjadi API berstandar ind
 | **Orang 1** | Anggota 1 | `feature/rest-versioning` | Resource `Package`, relasi Booking–Package, write queue & atomic JSON, REST `/v1` (dengan header `Sunset`) & `/v2` (camelCase breaking change), `Allow` pada `405`. | `data/packages.json`, `server-bookings.js` |
 | **Orang 2** | Anggota 2 | `feature/security` | `.gitignore`, `.env.example`, `.env`, utilitas `buat-user.js`, pemeriksaan `x-api-key`, `POST /login` + lockout `429`, token HMAC-SHA256, `GET /me`, otorisasi role `admin` & `staff`. | `.gitignore`, `.env.example`, `buat-user.js`, `server-bookings.js` |
 | **Orang 3** | Anggota 3 | `feature/integrasi-graphql` | Integrasi Refnusa (cache + fallback), integrasi BMKG (`data[].cuaca[][]`, `local_datetime`, `Asia/Makassar`, `out_of_range`, atribusi), `Promise.allSettled`, endpoint `/v2/holidays` & `/v2/weather`, `graphql@16` (`POST /graphql`). | `package.json`, `package-lock.json`, `server-bookings.js` |
-| **Orang 4** | Anggota 4 | `feature/client-dokumentasi` | Pembaruan `client-bookings.js`, dokumen `postman/specs/openapi.yaml`, endpoint `GET /openapi.yaml`, Postman Collection v2.1 & Environment lokal, pembaruan `package.json` (`scripts`). | `client-bookings.js`, `server-bookings.js`, `package.json`, `postman/specs/openapi.yaml`, `postman/collections/Project Based 2/BookingAPI_PBL2.postman_collection.json`, `postman/environments/local.postman_environment.json` |
+| **Orang 4** | Anggota 4 | `feature/client-dokumentasi` | Pembaruan `client-bookings.js`, dokumen `openapi.yaml` di root, endpoint `GET /openapi.yaml`, Postman Collection v3 Local View & Environment YAML lokal, pembaruan `package.json` (`scripts`). | `client-bookings.js`, `server-bookings.js`, `package.json`, `openapi.yaml`, `postman/collections/BookingAPI Project Based 2/`, `postman/environments/local.environment.yaml` |
 
 ---
 
@@ -2921,9 +2921,9 @@ mulaiServer();
    }
    ```
 
-5. **Buat Postman Collection v2.1 & Environment lokal:**
-   - `postman/collections/Project Based 2/BookingAPI_PBL2.postman_collection.json` berisi 23 skenario uji (positif & negatif), lengkap dengan script `pm.test(...)` dan `pm.collectionVariables.set(...)` untuk menyimpan `token_admin`, `token_staff`, `created_booking_id`, dan `graphql_booking_id` secara otomatis.
-   - `postman/environments/local.postman_environment.json` hanya berisi placeholder (`GANTI_DENGAN_API_KEY_LOKAL`, `GANTI_PASSWORD_ADMIN`, `GANTI_PASSWORD_STAFF`) agar aman di-commit ke Git.
+5. **Buat Postman Collection v3 Local View & Environment v3 YAML lokal:**
+   - `postman/collections/BookingAPI Project Based 2/` berisi folder, `.resources/definition.yaml`, serta file `.request.yaml` untuk seluruh skenario uji (positif & negatif), lengkap dengan script `afterResponse` (`pm.test(...)` dan `pm.collectionVariables.set(...)`) untuk menyimpan `token_admin`, `token_staff`, `created_booking_id`, dan `graphql_booking_id` secara otomatis.
+   - `postman/environments/local.environment.yaml` (`name: BookingAPI PBL2 Local`) hanya berisi placeholder kosong (`""`) untuk secret (`api_key`, `api_key_postman`, `admin_password`, `staff_password`, `token_admin`, `token_staff`) agar aman di-commit ke Git.
 
 6. **Perbarui `client-bookings.js` secara menyeluruh.**
 
@@ -3439,7 +3439,7 @@ main();
 
 ```powershell
 git status
-git add client-bookings.js server-bookings.js openapi.yaml package.json "postman/collections/Project Based 2/BookingAPI_PBL2.postman_collection.json" postman/environments/local.postman_environment.json
+git add client-bookings.js server-bookings.js openapi.yaml package.json "postman/collections/BookingAPI Project Based 2" postman/environments/local.environment.yaml
 git commit -m "feat: perbarui client console, OpenAPI 3.0.3, dan Postman Collection PBL2"
 git push -u origin feature/client-dokumentasi
 ```
@@ -3501,17 +3501,19 @@ git push -u origin feature/client-dokumentasi
 
 ---
 
-## 16. Cara Menjalankan Postman Collection Runner Berulang Kali
+## 16. Cara Menjalankan Postman Collection Runner Berulang Kali (Postman v12 Local Mode)
 
-1. Buka **Postman Desktop** -> **Import** kedua file berikut:
-   - `postman/collections/Project Based 2/BookingAPI_PBL2.postman_collection.json`
-   - `postman/environments/local.postman_environment.json`
-2. Pilih environment **BookingAPI PBL2 Local**, lalu isi nilai **Current Value** pada variable berikut agar cocok dengan `.env` dan `data/users.json` lokal Anda:
-   - `api_key` -> sama dengan `API_KEY` di `.env`
-   - `admin_password` -> sama dengan password akun `admin` yang dibuat via `buat-user.js`
-   - `staff_password` -> sama dengan password akun `staff` yang dibuat via `buat-user.js`
-3. Klik kanan collection **BookingAPI Project Based 2** -> **Run collection**.
-4. Pastikan urutan request dari `01` sampai `23` tetap berurutan, lalu klik **Run**.
+1. Buka **Postman Desktop (v12+)** dalam **Local Mode / Local View**, lalu buka folder proyek ini sebagai workspace lokal. Postman akan otomatis membaca:
+   - Collection v3 YAML di `postman/collections/BookingAPI Project Based 2/`
+   - Environment v3 YAML di `postman/environments/local.environment.yaml` (**BookingAPI PBL2 Local**)
+   *(Tidak perlu melakukan import file Collection JSON.)*
+2. Pilih environment **BookingAPI PBL2 Local**, lalu isi nilai **Current Value** (lokal, jangan di-commit) pada variable berikut agar cocok dengan `.env`, `data/api-keys.json`, dan `data/users.json` lokal Anda:
+   - `api_key` -> key untuk `BookingAPI Client Console` (sama dengan `API_KEY` di `.env` / `data/api-keys.json`)
+   - `api_key_postman` -> key untuk `BookingAPI Postman` pada `data/api-keys.json`
+   - `admin_password` -> password akun `admin` yang dibuat via `buat-user.js`
+   - `staff_password` -> password akun `staff` yang dibuat via `buat-user.js`
+3. Pastikan server berjalan (`npm.cmd start`), lalu klik kanan collection **BookingAPI Project Based 2** -> **Run** (Collection Runner).
+4. Pastikan urutan seluruh request (`01` hingga `23`) tetap berurutan, lalu klik **Run BookingAPI Project Based 2**.
 5. Collection ini aman dijalankan berulang kali karena data uji yang dibuat pada test case `07` dan `19a` otomatis dihapus kembali pada `10` dan `19b`, dan skenario lockout `23` memakai username uji terpisah (`uji_lockout_pbl2`).
 
 ---
@@ -3560,7 +3562,7 @@ git push origin v2.2.0
 - [x] **5. Versioning:** `/v1` (snake_case + `Sunset`) & `/v2` (camelCase breaking change) berjalan berdampingan.
 - [x] **6. Git & GitHub:** 4 branch berurutan, commit atas nama masing-masing anggota, `.env` & `data/users.json` di-ignore, tag `v2.2.0`.
 - [x] **7. Dokumentasi OpenAPI:** `openapi.yaml` di root (OpenAPI 3.0.3), `/v1` *deprecated*, `GET /openapi.yaml` (`text/yaml`).
-- [x] **8. Pengujian Postman:** Collection v2.1 + Environment lokal, 23 test case, repeatable di Collection Runner.
+- [x] **8. Pengujian Postman:** Postman Collection v3 Local View (YAML) + Environment YAML lokal, repeatable di Collection Runner.
 - [x] **9. Client Console:** `client-bookings.js` mendukung API key, login, token in-memory, `/v2` & `/v1`, Package, Refnusa, BMKG, GraphQL.
 
 > **Catatan Keamanan Distribusi (ZIP & Git):**
@@ -3624,7 +3626,7 @@ Bagian ini melengkapi modul pengerjaan untuk fitur **registry API key JSON** (me
    data/api-keys.json
    *.log
    ```
-   Jangan pernah menuliskan key aktif di `README.md`, `data/api-keys.example.json`, atau `postman/environments/local.postman_environment.json`.
+   Jangan pernah menuliskan key aktif di `README.md`, `data/api-keys.example.json`, atau `postman/environments/local.environment.yaml`.
 
 ### 22.2 Mengirim & Menguji API Key (`x-api-key`), Token, dan Role
 
