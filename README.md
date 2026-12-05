@@ -109,14 +109,14 @@ Jangan menyalin folder hasil *reference implementation*. Lakukan langkah berikut
 
 ## 7. Menyiapkan GitHub dan Aturan Branching Tim
 
-1. Ketua kelompok membuat **1 repository kosong** di GitHub (misalnya `bookingapi-pbl2`), tanpa mencentang README/gitignore/license.
+1. Ketua kelompok menggunakan repository GitHub **`project-based-2-kelompok-7-api`** (`https://github.com/farridfaqih-beep/project-based-2-kelompok-7-api.git`) dalam keadaan kosong tanpa README/gitignore/license (atau meng-clone jika `main` awal sudah di-push).
 2. Pada folder bersih `BookingAPI-PBL2`, inisialisasi Git dan buat commit awal PBL 1:
    ```powershell
    git init
    git branch -M main
    git add .
    git commit -m "chore: kondisi awal BookingAPI Project Based 1"
-   git remote add origin https://github.com/<ORG_ATAU_USER>/<NAMA_REPO>.git
+   git remote add origin https://github.com/farridfaqih-beep/project-based-2-kelompok-7-api.git
    git push -u origin main
    ```
 3. **Aturan identitas Git:** Setiap anggota **wajib** mengatur `user.name` dan `user.email` miliknya sendiri sebelum membuat commit:
