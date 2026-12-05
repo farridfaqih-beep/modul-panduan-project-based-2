@@ -1652,6 +1652,8 @@ mulaiServer();
 
 1. **Tarik `main` terbaru, buat branch baru, dan pasang `graphql@16`:**
    ```powershell
+   git clone https://github.com/farridfaqih-beep/project-based-2-kelompok-7-api.git
+   cd project-based2-kelompok-7-api
    git switch main
    git pull origin main
    git switch -c feature/integrasi-graphql
@@ -2866,6 +2868,8 @@ mulaiServer();
 
 1. **Tarik `main` terbaru dan buat branch baru:**
    ```powershell
+   git clone https://github.com/farridfaqih-beep/project-based-2-kelompok-7-api.git
+   cd project-based2-kelompok-7-api
    git switch main
    git pull origin main
    git switch -c feature/client-dokumentasi
