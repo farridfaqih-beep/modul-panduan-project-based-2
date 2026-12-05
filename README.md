@@ -58,10 +58,10 @@ Pada Project Based 2 (PBL 2), BookingAPI dikembangkan menjadi API berstandar ind
 
 | Peran | Anggota | Branch Git | Tanggung Jawab Utama | File yang Dibuat / Diubah |
 |---|---|---|---|---|
-| **Orang 1** | Anggota 1 | `feature/orang-1-rest-versioning` | Resource `Package`, relasi Booking–Package, write queue & atomic JSON, REST `/v1` (dengan header `Sunset`) & `/v2` (camelCase breaking change), `Allow` pada `405`. | `data/packages.json`, `server-bookings.js` |
-| **Orang 2** | Anggota 2 | `feature/orang-2-security` | `.gitignore`, `.env.example`, `.env`, utilitas `buat-user.js`, pemeriksaan `x-api-key`, `POST /login` + lockout `429`, token HMAC-SHA256, `GET /me`, otorisasi role `admin` & `staff`. | `.gitignore`, `.env.example`, `buat-user.js`, `server-bookings.js` |
-| **Orang 3** | Anggota 3 | `feature/orang-3-integrasi-graphql` | Integrasi Refnusa (cache + fallback), integrasi BMKG (`data[].cuaca[][]`, `local_datetime`, `Asia/Makassar`, `out_of_range`, atribusi), `Promise.allSettled`, endpoint `/v2/holidays` & `/v2/weather`, `graphql@16` (`POST /graphql`). | `package.json`, `package-lock.json`, `server-bookings.js` |
-| **Orang 4** | Anggota 4 | `feature/orang-4-client-dokumentasi` | Pembaruan `client-bookings.js`, dokumen `postman/specs/openapi.yaml`, endpoint `GET /openapi.yaml`, Postman Collection v2.1 & Environment lokal, pembaruan `package.json` (`scripts`). | `client-bookings.js`, `server-bookings.js`, `package.json`, `postman/specs/openapi.yaml`, `postman/collections/Project Based 2/BookingAPI_PBL2.postman_collection.json`, `postman/environments/local.postman_environment.json` |
+| **Orang 1** | Anggota 1 | `feature/rest-versioning` | Resource `Package`, relasi Booking–Package, write queue & atomic JSON, REST `/v1` (dengan header `Sunset`) & `/v2` (camelCase breaking change), `Allow` pada `405`. | `data/packages.json`, `server-bookings.js` |
+| **Orang 2** | Anggota 2 | `feature/security` | `.gitignore`, `.env.example`, `.env`, utilitas `buat-user.js`, pemeriksaan `x-api-key`, `POST /login` + lockout `429`, token HMAC-SHA256, `GET /me`, otorisasi role `admin` & `staff`. | `.gitignore`, `.env.example`, `buat-user.js`, `server-bookings.js` |
+| **Orang 3** | Anggota 3 | `feature/integrasi-graphql` | Integrasi Refnusa (cache + fallback), integrasi BMKG (`data[].cuaca[][]`, `local_datetime`, `Asia/Makassar`, `out_of_range`, atribusi), `Promise.allSettled`, endpoint `/v2/holidays` & `/v2/weather`, `graphql@16` (`POST /graphql`). | `package.json`, `package-lock.json`, `server-bookings.js` |
+| **Orang 4** | Anggota 4 | `feature/client-dokumentasi` | Pembaruan `client-bookings.js`, dokumen `postman/specs/openapi.yaml`, endpoint `GET /openapi.yaml`, Postman Collection v2.1 & Environment lokal, pembaruan `package.json` (`scripts`). | `client-bookings.js`, `server-bookings.js`, `package.json`, `postman/specs/openapi.yaml`, `postman/collections/Project Based 2/BookingAPI_PBL2.postman_collection.json`, `postman/environments/local.postman_environment.json` |
 
 ---
 
@@ -125,17 +125,17 @@ Jangan menyalin folder hasil *reference implementation*. Lakukan langkah berikut
    git config user.email "email-github-anggota@contoh.com"
    ```
 4. **Aturan kerja berurutan (anti-konflik):** Karena `server-bookings.js` disentuh oleh semua tahap, kerjakan tahap **secara berurutan**:
-   - Orang 1 mengerjakan `feature/orang-1-rest-versioning` dari `main` -> PR -> Merge ke `main`.
-   - Orang 2 menarik `main` terbaru (`git switch main; git pull origin main`), lalu membuat `feature/orang-2-security` -> PR -> Merge ke `main`.
-   - Orang 3 menarik `main` terbaru, lalu membuat `feature/orang-3-integrasi-graphql` -> PR -> Merge ke `main`.
-   - Orang 4 menarik `main` terbaru, lalu membuat `feature/orang-4-client-dokumentasi` -> PR -> Merge ke `main`.
+   - Orang 1 mengerjakan `feature/rest-versioning` dari `main` -> PR -> Merge ke `main`.
+   - Orang 2 menarik `main` terbaru (`git switch main; git pull origin main`), lalu membuat `feature/security` -> PR -> Merge ke `main`.
+   - Orang 3 menarik `main` terbaru, lalu membuat `feature/integrasi-graphql` -> PR -> Merge ke `main`.
+   - Orang 4 menarik `main` terbaru, lalu membuat `feature/client-dokumentasi` -> PR -> Merge ke `main`.
 
 ---
 
 ## 8. Tahap Orang 1 — REST, Resource Package, Relasi, JSON Aman, dan Versioning
 
 - **Penanggung Jawab:** Orang 1
-- **Branch:** `feature/orang-1-rest-versioning`
+- **Branch:** `feature/rest-versioning`
 - **Tujuan Tahap:** Menambahkan resource `Package` (`data/packages.json`), relasi Booking–Package, penyimpanan JSON aman (write queue + atomic rename + ID tidak pernah dipakai ulang), serta memindahkan endpoint lama ke `/v1` (dengan header `Sunset`) dan menyediakan kontrak baru `/v2` (camelCase breaking change).
 - **Prasyarat:** Folder PBL 1 bersih sudah berada di branch `main` dan sudah di-push.
 
@@ -145,7 +145,7 @@ Jangan menyalin folder hasil *reference implementation*. Lakukan langkah berikut
    ```powershell
    git switch main
    git pull origin main
-   git switch -c feature/orang-1-rest-versioning
+   git switch -c feature/rest-versioning
    ```
 
 2. **Buat file baru `data/packages.json`:**
@@ -740,7 +740,7 @@ mulaiServer();
    git status
    git add server-bookings.js data/packages.json
    git commit -m "feat: implementasi REST relasi Package dan versioning v1/v2"
-   git push -u origin feature/orang-1-rest-versioning
+   git push -u origin feature/rest-versioning
    ```
 7. Buat Pull Request ke `main`, review, dan merge sebelum Orang 2 memulai.
 
@@ -750,9 +750,9 @@ mulaiServer();
 ## 9. Tahap Orang 2 — Keamanan API (`buat-user.js`, API Key, Login, Token, Role, dan Lockout)
 
 - **Penanggung Jawab:** Orang 2
-- **Branch:** `feature/orang-2-security`
+- **Branch:** `feature/security`
 - **Tujuan Tahap:** Mengamankan seluruh endpoint API menggunakan `x-api-key`, manajemen akun lokal dengan salt + `crypto.scryptSync` melalui `buat-user.js`, endpoint `POST /login` dengan lockout 60 detik (`429`) setelah 3 kali gagal login, token bertanda tangan HMAC-SHA256, `GET /me`, serta otorisasi berbasis role (`admin` dan `staff`).
-- **Prasyarat:** Branch `feature/orang-1-rest-versioning` sudah di-merge ke `main`.
+- **Prasyarat:** Branch `feature/rest-versioning` sudah di-merge ke `main`.
 
 ### Langkah-langkah Pengerjaan Orang 2
 
@@ -760,7 +760,7 @@ mulaiServer();
    ```powershell
    git switch main
    git pull origin main
-   git switch -c feature/orang-2-security
+   git switch -c feature/security
    ```
 
 2. **Buat `.gitignore` dan `.env.example`, lalu buat `.env` lokal:**
@@ -1634,7 +1634,7 @@ mulaiServer();
    git status
    git add .gitignore .env.example buat-user.js server-bookings.js
    git commit -m "feat: implementasi keamanan API key, scrypt hash, token HMAC, role, dan lockout"
-   git push -u origin feature/orang-2-security
+   git push -u origin feature/security
    ```
 8. Buat Pull Request ke `main`, review, dan merge sebelum Orang 3 memulai.
 
@@ -1644,9 +1644,9 @@ mulaiServer();
 ## 10. Tahap Orang 3 — Integrasi Refnusa, BMKG, Cache/Fallback, dan GraphQL
 
 - **Penanggung Jawab:** Orang 3
-- **Branch:** `feature/orang-3-integrasi-graphql`
+- **Branch:** `feature/integrasi-graphql`
 - **Tujuan Tahap:** Memasang satu-satunya dependency eksternal `graphql@16`, meningkatkan integrasi **Refnusa** (timeout, validasi JSON, cache, fallback), mengintegrasikan **BMKG** (`https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=72.71.08.1002`, meratakan `data[].cuaca[][]`, mencocokkan `local_datetime`, mempertahankan timezone `Asia/Makassar`, status `out_of_range` untuk tanggal di luar ~3 hari, cache 30 menit, atribusi resmi), menggabungkan keduanya via `Promise.allSettled`, menambah `/v2/holidays` & `/v2/weather`, serta membangun `POST /graphql` pada server yang sama.
-- **Prasyarat:** Branch `feature/orang-2-security` sudah di-merge ke `main`.
+- **Prasyarat:** Branch `feature/security` sudah di-merge ke `main`.
 
 ### Langkah-langkah Pengerjaan Orang 3
 
@@ -1654,7 +1654,7 @@ mulaiServer();
    ```powershell
    git switch main
    git pull origin main
-   git switch -c feature/orang-3-integrasi-graphql
+   git switch -c feature/integrasi-graphql
    npm.cmd install graphql@16
    ```
 
@@ -2848,7 +2848,7 @@ mulaiServer();
    git status
    git add package.json package-lock.json server-bookings.js
    git commit -m "feat: integrasi Refnusa, BMKG, cache/fallback, dan endpoint GraphQL"
-   git push -u origin feature/orang-3-integrasi-graphql
+   git push -u origin feature/integrasi-graphql
    ```
 7. Buat Pull Request ke `main`, review, dan merge sebelum Orang 4 memulai.
 
@@ -2858,9 +2858,9 @@ mulaiServer();
 ## 11. Tahap Orang 4 — Client Console, OpenAPI di Root, dan Postman Collection
 
 - **Penanggung Jawab:** Orang 4
-- **Branch:** `feature/orang-4-client-dokumentasi`
+- **Branch:** `feature/client-dokumentasi`
 - **Tujuan Tahap:** Memperbarui `client-bookings.js` agar mendukung `x-api-key`, login (token di memori), `/v2` & `/v1`, menu Package, Refnusa, BMKG, dan GraphQL; membuat `openapi.yaml` (OpenAPI 3.0.3) di **root proyek**; menyajikan `GET /openapi.yaml` pada `server-bookings.js` tanpa API key; memperbarui `scripts` di `package.json`; serta membuat Postman Collection v2.1 dan Environment lokal dengan 23 test case.
-- **Prasyarat:** Branch `feature/orang-3-integrasi-graphql` sudah di-merge ke `main`.
+- **Prasyarat:** Branch `feature/integrasi-graphql` sudah di-merge ke `main`.
 
 ### Langkah-langkah Pengerjaan Orang 4
 
@@ -2868,7 +2868,7 @@ mulaiServer();
    ```powershell
    git switch main
    git pull origin main
-   git switch -c feature/orang-4-client-dokumentasi
+   git switch -c feature/client-dokumentasi
    ```
 
 2. **Tambahkan endpoint `GET /openapi.yaml` di `server-bookings.js`:**
@@ -3441,14 +3441,14 @@ main();
 git status
 git add client-bookings.js server-bookings.js openapi.yaml package.json "postman/collections/Project Based 2/BookingAPI_PBL2.postman_collection.json" postman/environments/local.postman_environment.json
 git commit -m "feat: perbarui client console, OpenAPI 3.0.3, dan Postman Collection PBL2"
-git push -u origin feature/orang-4-client-dokumentasi
+git push -u origin feature/client-dokumentasi
 ```
 
 ---
 
 ## 12. Integrasi Akhir Seluruh Pekerjaan
 
-1. Gabungkan PR `feature/orang-4-client-dokumentasi` ke `main`.
+1. Gabungkan PR `feature/client-dokumentasi` ke `main`.
 2. Seluruh anggota menarik kondisi terbaru:
    ```powershell
    git switch main
